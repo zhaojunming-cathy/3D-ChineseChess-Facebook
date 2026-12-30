@@ -328,10 +328,11 @@ export class StageDirector {
 
   async preloadCoreAssets(onProgress) {
     const roles = ['general', 'guard', 'minister', 'chariot', 'cavalry', 'cannoneer', 'soldier'];
-    const tasks = [['stage', '/models/stage_diorama.glb']];
+    const modelBase = `${import.meta.env.BASE_URL}models/`;
+    const tasks = [['stage', `${modelBase}stage_diorama.glb`]];
     for (const fac of ['red', 'black']) {
       for (const r of roles) {
-        tasks.push([`${fac}_${r}`, `/models/units/${fac}_${r}.glb`]);
+        tasks.push([`${fac}_${r}`, `${modelBase}units/${fac}_${r}.glb`]);
       }
     }
 

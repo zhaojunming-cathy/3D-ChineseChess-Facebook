@@ -42,6 +42,14 @@ export async function fetchDeepSeekBossDialogue({
   isCoachMode = false,
   recommendedMoveNotation = '',
 }) {
+  const fallback = () => ({
+    text: isCoachMode
+      ? `军师锦囊：眼下宜走「${recommendedMoveNotation || '稳守中宫'}」，抢占要道、攻守兼备！`
+      : pickInstantBanter(stage, 'normal'),
+    fromDeepSeek: false,
+  });
+  if (import.meta.env.MODE === 'pages') return fallback();
+
   const sys = isCoachMode
     ? '你是梨园机关象棋的「随身金牌军师」。请根据当前FEN棋局与引擎推荐妙手，用大白话加一点国风戏曲韵味，在55字以内简明告诉玩家当前局势要点与推荐走法原因。'
     : (stage?.systemPrompt || '你是中国象棋守关Boss，用1-2句生动的京剧武将风格台词（不超过42字）回应当前棋局。');
@@ -71,10 +79,5 @@ export async function fetchDeepSeekBossDialogue({
   } catch (_err) {
     // Graceful fallback if offline or rate-limited
   }
-  return {
-    text: isCoachMode
-      ? `军师锦囊：眼下宜走「${recommendedMoveNotation || '稳守中宫'}」，抢占要道、攻守兼备！`
-      : pickInstantBanter(stage, 'normal'),
-    fromDeepSeek: false,
-  };
+  return fallback();
 }
