@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>梨园机关棋 · 3D 国风木偶战棋</title>
+  <script type="module" crossorigin src="./assets/index-DCgd9I7p.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-a4ZNw55Q.css">
+</head>
+<body>
+  <!-- Fullscreen 3D Sunlit Chinese Mountain-Pavilion Diorama Canvas -->
+  <div id="stage-canvas"></div>
+
+  <!-- Theatrical Opening Loading Screen -->
+  <div id="loading-curtain" class="loading-curtain">
+    <div class="curtain-plaque">
+      <div class="plaque-corner tl"></div>
+      <div class="plaque-corner tr"></div>
+      <div class="plaque-corner bl"></div>
+      <div class="plaque-corner br"></div>
+      <div class="seal-stamp">梨園重工</div>
+      <h1 class="loading-logo">梨園機關棋</h1>
+      <div class="loading-subtitle">非遺京劇臉譜 · 提線木偶沙盤戰棋</div>
+      <div class="progress-scroll">
+        <div id="loading-bar" class="progress-fill"></div>
+      </div>
+      <p id="loading-text" class="loading-tip">正在开启山水戏台与十四路机关木偶...</p>
+    </div>
+  </div>
+
+  <!-- Floating 3D Puppet Voice Bubble -->
+  <div id="unit-bubble" class="unit-bubble hidden"></div>
+
+  <!-- Cinematic Peking Opera Combat Cut-In -->
+  <div id="cutscene-banner" class="cutscene-banner hidden">
+    <div class="cut-ribbon">
+      <span class="cut-seal">絕技</span>
+      <div class="cut-texts">
+        <div class="cut-main" id="cut-title">隔山打炮 · 轟天雷！</div>
+        <div class="cut-sub" id="cut-sub">炮二平五 斬落 【卒】</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Top-Right Mini Controls (Season Gems, Camera, Quality, Audio) -->
+  <div id="global-top-tools" class="global-top-tools">
+    <div class="season-gem-bar" id="season-pills" aria-label="四季戏台切换">
+      <button class="season-gem active" data-season="spring" title="春·桃源晴昼">🌸<span>春</span></button>
+      <button class="season-gem" data-season="summer" title="夏·烟雨荷风">🌿<span>夏</span></button>
+      <button class="season-gem" data-season="autumn" title="秋·金风晚照">🍁<span>秋</span></button>
+      <button class="season-gem" data-season="winter" title="冬·瑞雪霁晴">❄️<span>冬</span></button>
+    </div>
+    <button id="btn-cam-reset" class="round-tool-btn hidden" title="复位沙盘俯视镜头">🎥</button>
+    <button id="btn-quality" class="round-tool-btn active" title="切换高清光影/流畅省电画质">⚡</button>
+    <button id="btn-audio" class="round-tool-btn active" title="开关京剧锣鼓音效">🔊</button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SCREEN 1: COMMERCIAL GAME TITLE & LOBBY HUB                           -->
+  <!-- ===================================================================== -->
+  <section id="lobby-screen" class="lobby-screen">
+    <div class="lobby-hero-header">
+      <div class="hero-crest-row">
+        <span class="cinnabar-seal">國風戰棋</span>
+        <span class="hero-edition">四季山水戲台 · DeepSeek 靈思</span>
+      </div>
+      <h1 class="game-main-logo">梨園機關棋</h1>
+      <p class="game-tagline">提線木偶踏九宮 · 一鑼一鼓定楚漢</p>
+    </div>
+
+    <div class="lobby-mode-deck" role="navigation" aria-label="游戏主模式选择">
+      <button class="game-mode-card card-campaign" data-entry="campaign">
+        <span class="card-corner-fret"></span>
+        <span class="card-badge">四季守關</span>
+        <div class="card-emblem">🎭</div>
+        <div class="card-body">
+          <div class="card-title">演義闖關</div>
+          <div class="card-desc">四幕山水戏台 · 迎战梨园名将</div>
+        </div>
+        <span class="card-cta">登台 ▸</span>
+      </button>
+
+      <button class="game-mode-card card-endgame" data-entry="endgame">
+        <span class="card-corner-fret"></span>
+        <span class="card-badge">古譜六卷</span>
+        <div class="card-emblem">📜</div>
+        <div class="card-body">
+          <div class="card-title">古譜殘局</div>
+          <div class="card-desc">双车错 · 铁门栓 · 马后炮破阵</div>
+        </div>
+        <span class="card-cta">破陣 ▸</span>
+      </button>
+
+      <button class="game-mode-card card-pvp" data-entry="pvp">
+        <span class="card-corner-fret"></span>
+        <span class="card-badge">楚漢同台</span>
+        <div class="card-emblem">⚔️</div>
+        <div class="card-body">
+          <div class="card-title">雙人對弈</div>
+          <div class="card-desc">同屏面对面执帅 · 纯粹博弈</div>
+        </div>
+        <span class="card-cta">開局 ▸</span>
+      </button>
+
+      <button class="game-mode-card card-codex" data-entry="museum">
+        <span class="card-corner-fret"></span>
+        <span class="card-badge">非遺精雕</span>
+        <div class="card-emblem">🪭</div>
+        <div class="card-body">
+          <div class="card-title">百戲圖鑑</div>
+          <div class="card-desc">14款木偶脸谱 · 骨骼绝招微距</div>
+        </div>
+        <span class="card-cta">鑑賞 ▸</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SCREEN 2: DIEGETIC IN-GAME BATTLE HUD                                 -->
+  <!-- ===================================================================== -->
+  <section id="battle-hud" class="battle-hud hidden">
+    <!-- Top-Left Home & Stage Switcher Pill -->
+    <div class="hud-top-left">
+      <button id="btn-back-lobby" class="round-home-btn" title="返回戏台大厅">⌂<span>大厅</span></button>
+      <button id="btn-stage-picker" class="stage-chapter-pill" title="点击切换关卡或残局">
+        <span class="chapter-dot"></span>
+        <span id="hud-chapter-label">第一幕 · 春 · 桃林初试</span>
+        <span class="chapter-caret">▾</span>
+      </button>
+    </div>
+
+    <!-- Top-Center VS Battle Plaque -->
+    <div class="vs-plaque-wrap">
+      <div class="vs-plaque">
+        <div class="fighter-side red-side active" id="fighter-red">
+          <div class="fighter-medallion red">帥</div>
+          <div class="fighter-meta">
+            <div class="fighter-name">我方紅帥</div>
+            <div class="fighter-sub">朱漆描金營</div>
+          </div>
+        </div>
+
+        <div class="vs-center-core">
+          <div class="vs-emblem">對弈</div>
+          <div class="turn-status-pill" id="turn-text">红方出战</div>
+        </div>
+
+        <div class="fighter-side black-side" id="fighter-black">
+          <div class="fighter-meta align-right">
+            <div class="fighter-name" id="boss-name">桃林醉棋童</div>
+            <div class="fighter-sub" id="boss-role">梨园春台守关人</div>
+          </div>
+          <div class="fighter-medallion black" id="boss-avatar">將</div>
+        </div>
+      </div>
+
+      <!-- Dynamic Battle Alerts (Check & Combo Flame) -->
+      <div class="battle-alerts-row">
+        <div id="check-alert" class="alert-ribbon check-ribbon hidden">⚠️ 將軍告警 · 九宮危急！</div>
+        <div id="combo-box" class="alert-ribbon combo-ribbon hidden">🔥 梨園連擊 <strong id="combo-num">×2</strong></div>
+      </div>
+    </div>
+
+    <!-- Unobtrusive RPG Boss Theatrical Speech Scroll -->
+    <div id="boss-speech-strip" class="boss-speech-strip">
+      <div class="speech-seal" id="ai-source-tag">戲詞</div>
+      <p class="speech-text" id="boss-dialogue">“嘻嘻，春风吹得桃花落，客官敢跟小爷比划两招机关木偶棋吗？”</p>
+      <button id="btn-hide-speech" class="speech-close" title="收起对白">×</button>
+    </div>
+
+    <!-- Slide-Out Classical Move Notation Drawer (Toggled via 战谱 skill button) -->
+    <aside id="log-drawer" class="log-drawer hidden">
+      <div class="drawer-header">
+        <span>📖 戰譜折子</span>
+        <button id="btn-close-log" class="drawer-close">×</button>
+      </div>
+      <div id="move-list" class="move-list"></div>
+    </aside>
+
+    <!-- Bottom-Center Tactical Command Skill Dock -->
+    <div class="tactical-dock-wrap">
+      <!-- Floating Golden Command Tally when Coach suggests a brilliant move -->
+      <button id="btn-exec-hint" class="command-tally-btn hidden">⚡ 施展妙手：炮二平五</button>
+
+      <div class="tactical-skill-dock">
+        <button id="btn-coach" class="skill-medallion coach-skill">
+          <span class="skill-icon">🪭</span>
+          <span class="skill-name" id="coach-btn-label">錦囊</span>
+        </button>
+        <button id="btn-undo" class="skill-medallion">
+          <span class="skill-icon">⏳</span>
+          <span class="skill-name">悔棋</span>
+        </button>
+        <button id="btn-restart" class="skill-medallion">
+          <span class="skill-icon">🚩</span>
+          <span class="skill-name">重擺</span>
+        </button>
+        <button id="btn-toggle-log" class="skill-medallion">
+          <span class="skill-icon">📖</span>
+          <span class="skill-name">戰譜</span>
+          <span id="move-count-badge" class="skill-count">0</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SCREEN 3: 3D PUPPET & SKELETAL ANIMATION CODEX ("百戏图鉴")            -->
+  <!-- ===================================================================== -->
+  <section id="codex-hud" class="codex-hud hidden">
+    <div class="hud-top-left">
+      <button id="btn-codex-back" class="round-home-btn">⌂<span>大厅</span></button>
+      <div class="codex-title-badge">百戲圖鑑 · 非遺木偶精雕館</div>
+    </div>
+
+    <div class="codex-lore-plaque" id="codex-lore-plaque">
+      <div class="lore-tag" id="codex-faction-tag">紅方朱漆描金</div>
+      <h2 class="lore-name" id="codex-unit-title">九五帥印 · 提線主帥</h2>
+      <p class="lore-desc" id="codex-unit-desc">金红京剧正生脸谱，头戴紫金帅盔与双翎雉尾，背插四面护背帅字靠旗，39根骨骼驱动活嘴下颌与独立双目。</p>
+    </div>
+
+    <div class="codex-controls-dock">
+      <div class="codex-top-switches">
+        <div class="faction-switch-pill">
+          <button id="m-fac-red" class="fac-pill-btn active">🔴 朱漆紅營</button>
+          <button id="m-fac-black" class="fac-pill-btn">⚫ 烏木黑營</button>
+        </div>
+        <button id="m-focus-face" class="macro-lens-btn">🔍 臉譜活嘴微距</button>
+      </div>
+
+      <div class="codex-role-strip">
+        <button class="m-role-btn active" data-role="general">帥/將</button>
+        <button class="m-role-btn" data-role="guard">仕/士</button>
+        <button class="m-role-btn" data-role="minister">相/象</button>
+        <button class="m-role-btn" data-role="chariot">鐵車</button>
+        <button class="m-role-btn" data-role="cavalry">機關馬</button>
+        <button class="m-role-btn" data-role="cannoneer">重炮</button>
+        <button class="m-role-btn" data-role="soldier">兵/卒</button>
+      </div>
+
+      <div class="codex-anim-strip">
+        <button class="m-anim-btn active" data-clip="Idle_Stance">亮相待机</button>
+        <button class="m-anim-btn" data-clip="Select_Pose">起霸呐喊</button>
+        <button class="m-anim-btn" data-clip="Run_Charge">冲锋跃马</button>
+        <button class="m-anim-btn" data-clip="Attack_Skill">兵种绝杀</button>
+        <button class="m-anim-btn" data-clip="Hit_React">受击惊颚</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: ILLUSTRATED 4-SEASON CAMPAIGN STAGE SCROLL                   -->
+  <!-- ===================================================================== -->
+  <div id="campaign-modal" class="game-modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="scroll-modal-frame">
+      <div class="scroll-modal-header">
+        <div>
+          <span class="cinnabar-seal">演義折子</span>
+          <h2>四季山水戲台 · 選擇守關大將</h2>
+        </div>
+        <button class="modal-close-btn" data-close="campaign-modal">×</button>
+      </div>
+      <div id="campaign-cards-grid" class="campaign-cards-grid"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: CLASSICAL ENDGAME TOME (6 PUZZLE CARDS)                      -->
+  <!-- ===================================================================== -->
+  <div id="endgame-modal" class="game-modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="scroll-modal-frame">
+      <div class="scroll-modal-header">
+        <div>
+          <span class="cinnabar-seal">古譜秘卷</span>
+          <h2>梨園殺法六卷 · 紅先破陣挑戰</h2>
+        </div>
+        <button class="modal-close-btn" data-close="endgame-modal">×</button>
+      </div>
+      <div id="endgame-cards-grid" class="endgame-cards-grid"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: VICTORY / DEFEAT THEATRICAL CURTAIN                          -->
+  <!-- ===================================================================== -->
+  <div id="gameover-modal" class="game-modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="victory-plaque-card">
+      <div class="modal-seal" id="modal-seal">勝</div>
+      <h2 id="modal-title">紅方絕殺 · 帥旗高揚！</h2>
+      <p id="modal-desc">敌方守关木偶已被击溃散架，梨园战鼓为您齐鸣！</p>
+      <div class="victory-actions">
+        <button id="btn-modal-lobby" class="plaque-btn ghost">返回大厅</button>
+        <button id="btn-modal-replay" class="plaque-btn secondary">再战本局</button>
+        <button id="btn-modal-next" class="plaque-btn primary">挑战下一幕 ▸</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Frame-Rate & Render Health Watermark -->
+  <div id="perf-badge" class="perf-badge">60 FPS · 高清戏台</div>
+
+</body>
+</html>
